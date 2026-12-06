@@ -8,6 +8,8 @@ import "./styles/global.css";
 function App() {
   const [assignments, setAssignments] = useState(getAssignments);
   const [filter, setFilter] = useState("All");
+  const [courseFilter, setCourseFilter] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     saveAssignments(assignments);
@@ -49,12 +51,47 @@ function App() {
   const completed = assignments.filter((item) => item.completed);
   const overdue = pending.filter((item) => item.dueDate < today);
 
+  const courses = Array.from(
+    new Set(assignments.map((item) => item.course.trim()).filter(Boolean))
+  ).sort((a, b) => a.localeCompare(b));
+
+  const activeCourseFilter =
+    courseFilter === "All" || courses.includes(courseFilter)
+      ? courseFilter
+      : "All";
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const hasActiveFilters =
+    filter !== "All" || activeCourseFilter !== "All" || normalizedQuery !== "";
+
+  function resetFilters() {
+    setFilter("All");
+    setCourseFilter("All");
+    setSearchQuery("");
+  }
+
   const filteredAssignments = assignments
     .filter((item) => {
-      if (filter === "Pending") return !item.completed;
-      if (filter === "Completed") return item.completed;
-      if (filter === "Overdue") return !item.completed && item.dueDate < today;
-      return true;
+      const matchesStatus =
+        filter === "Pending"
+          ? !item.completed
+          : filter === "Completed"
+            ? item.completed
+            : filter === "Overdue"
+              ? !item.completed && item.dueDate < today
+              : true;
+
+      const matchesCourse =
+        activeCourseFilter === "All" ||
+        item.course.trim() === activeCourseFilter;
+
+      const matchesSearch =
+        !normalizedQuery ||
+        item.title.toLowerCase().includes(normalizedQuery) ||
+        item.course.toLowerCase().includes(normalizedQuery);
+
+      return matchesStatus && matchesCourse && matchesSearch;
     })
     .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
 
@@ -140,22 +177,58 @@ function App() {
                 <p className="eyebrow">STAY ON TRACK</p>
                 <h2>Your assignments</h2>
               </div>
+            </div>
+
+            <div className="assignment-controls">
+              <input
+                type="search"
+                className="search-input"
+                placeholder="Search by title or course..."
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                aria-label="Search assignments"
+              />
+
+              <select
+                className="filter-select"
+                value={activeCourseFilter}
+                onChange={(event) => setCourseFilter(event.target.value)}
+                aria-label="Filter assignments by course"
+              >
+                <option value="All">All courses</option>
+                {courses.map((course) => (
+                  <option key={course} value={course}>
+                    {course}
+                  </option>
+                ))}
+              </select>
 
               <select
                 className="filter-select"
                 value={filter}
                 onChange={(event) => setFilter(event.target.value)}
-                aria-label="Filter assignments"
+                aria-label="Filter assignments by status"
               >
-                <option>All</option>
-                <option>Pending</option>
-                <option>Completed</option>
-                <option>Overdue</option>
+                <option value="All">All statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+                <option value="Overdue">Overdue</option>
               </select>
+
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  className="clear-filters-button"
+                  onClick={resetFilters}
+                >
+                  Clear
+                </button>
+              )}
             </div>
 
             <AssignmentList
               assignments={filteredAssignments}
+              hasActiveFilters={hasActiveFilters}
               onToggle={toggleAssignment}
               onDelete={deleteAssignment}
               onUpdate={updateAssignment}

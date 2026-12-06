@@ -226,6 +226,33 @@ h1 {
   font-size: 12px;
 }
 
+.assignment-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.search-input {
+  flex: 1 1 200px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.clear-filters-button {
+  background: white;
+  border: 1px solid #dfe5dc;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #435448;
+}
+
+.clear-filters-button:hover {
+  background: #e8f0e5;
+}
+
 .assignment-list {
   display: grid;
   gap: 12px;
@@ -453,6 +480,16 @@ h1 {
 
   .form-row {
     grid-template-columns: 1fr;
+  }
+
+  .assignment-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-input {
+    flex: none;
+    width: 100%;
   }
 }
 
