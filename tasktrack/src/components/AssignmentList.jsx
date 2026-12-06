@@ -2,13 +2,23 @@
 
 import AssignmentCard from "./AssignmentCard";
 
-function AssignmentList({ assignments, onToggle, onDelete, onUpdate }) {
+function AssignmentList({
+  assignments,
+  hasActiveFilters = false,
+  onToggle,
+  onDelete,
+  onUpdate,
+}) {
   if (assignments.length === 0) {
     return (
       <div className="empty-state">
         <span className="empty-icon">✦</span>
-        <h3>No assignments found</h3>
-        <p>Add an assignment to start organizing your coursework.</p>
+        <h3>{hasActiveFilters ? "No matching assignments" : "No assignments found"}</h3>
+        <p>
+          {hasActiveFilters
+            ? "Try adjusting your search or filter criteria."
+            : "Add an assignment to start organizing your coursework."}
+        </p>
       </div>
     );
   }
