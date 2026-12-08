@@ -1,6 +1,11 @@
 /*each assignment is displayed in an individual card */
 
 import { useState } from "react";
+import { isAssignmentOverdue } from "../modules/dates";
+import {
+  hasValidationErrors,
+  validateAssignment,
+} from "../modules/validation";
 
 function AssignmentCard({ assignment, onToggle, onDelete, onUpdate }) {
   const [isEditing, setIsEditing] = useState(false);
@@ -8,15 +13,34 @@ function AssignmentCard({ assignment, onToggle, onDelete, onUpdate }) {
   const [course, setCourse] = useState(assignment.course);
   const [dueDate, setDueDate] = useState(assignment.dueDate);
   const [priority, setPriority] = useState(assignment.priority);
+  const [errors, setErrors] = useState({});
 
-  const isOverdue =
-    !assignment.completed &&
-    assignment.dueDate < new Date().toLocaleDateString("en-CA");
+  const isOverdue = isAssignmentOverdue(assignment);
+
+  function clearFieldError(field) {
+    if (!errors[field]) return;
+    setErrors((current) => {
+      const next = { ...current };
+      delete next[field];
+      return next;
+    });
+  }
+
+  function handleStartEditing() {
+    setTitle(assignment.title);
+    setCourse(assignment.course);
+    setDueDate(assignment.dueDate);
+    setPriority(assignment.priority);
+    setErrors({});
+    setIsEditing(true);
+  }
 
   function handleSave(event) {
     event.preventDefault();
 
-    if (!title.trim() || !course.trim() || !dueDate) {
+    const validationErrors = validateAssignment({ title, course, dueDate });
+    if (hasValidationErrors(validationErrors)) {
+      setErrors(validationErrors);
       return;
     }
 
@@ -28,6 +52,7 @@ function AssignmentCard({ assignment, onToggle, onDelete, onUpdate }) {
       priority,
     });
 
+    setErrors({});
     setIsEditing(false);
   }
 
@@ -36,28 +61,47 @@ function AssignmentCard({ assignment, onToggle, onDelete, onUpdate }) {
     setCourse(assignment.course);
     setDueDate(assignment.dueDate);
     setPriority(assignment.priority);
+    setErrors({});
     setIsEditing(false);
   }
 
   if (isEditing) {
     return (
-      <form className="assignment-card edit-form" onSubmit={handleSave}>
+      <form className="assignment-card edit-form" onSubmit={handleSave} noValidate>
         <label>
           Assignment title
           <input
             value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            onChange={(e) => {
+              setTitle(e.target.value);
+              clearFieldError("title");
+            }}
+            aria-invalid={Boolean(errors.title)}
             required
           />
+          {errors.title && (
+            <span className="field-error" role="alert">
+              {errors.title}
+            </span>
+          )}
         </label>
 
         <label>
           Course
           <input
             value={course}
-            onChange={(e) => setCourse(e.target.value)}
+            onChange={(e) => {
+              setCourse(e.target.value);
+              clearFieldError("course");
+            }}
+            aria-invalid={Boolean(errors.course)}
             required
           />
+          {errors.course && (
+            <span className="field-error" role="alert">
+              {errors.course}
+            </span>
+          )}
         </label>
 
         <div className="form-row">
@@ -66,9 +110,18 @@ function AssignmentCard({ assignment, onToggle, onDelete, onUpdate }) {
             <input
               type="date"
               value={dueDate}
-              onChange={(e) => setDueDate(e.target.value)}
+              onChange={(e) => {
+                setDueDate(e.target.value);
+                clearFieldError("dueDate");
+              }}
+              aria-invalid={Boolean(errors.dueDate)}
               required
             />
+            {errors.dueDate && (
+              <span className="field-error" role="alert">
+                {errors.dueDate}
+              </span>
+            )}
           </label>
 
           <label>
@@ -122,7 +175,7 @@ function AssignmentCard({ assignment, onToggle, onDelete, onUpdate }) {
           {assignment.completed ? "Undo" : "Complete"}
         </button>
 
-        <button onClick={() => setIsEditing(true)}>
+        <button type="button" onClick={handleStartEditing}>
           Edit
         </button>
 
