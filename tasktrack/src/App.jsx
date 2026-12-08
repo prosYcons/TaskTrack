@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import AssignmentForm from "./components/AssignmentForm";
 import AssignmentList from "./components/AssignmentList";
+import { getTodayDateString, isAssignmentOverdue } from "./modules/dates";
 import { getAssignments, saveAssignments } from "./modules/storage";
 import "./styles/global.css";
 
@@ -45,11 +46,11 @@ function App() {
     );
   }
 
-  const today = new Date().toLocaleDateString("en-CA");
+  const today = getTodayDateString();
 
   const pending = assignments.filter((item) => !item.completed);
   const completed = assignments.filter((item) => item.completed);
-  const overdue = pending.filter((item) => item.dueDate < today);
+  const overdue = assignments.filter((item) => isAssignmentOverdue(item, today));
 
   const courses = Array.from(
     new Set(assignments.map((item) => item.course.trim()).filter(Boolean))
@@ -79,7 +80,7 @@ function App() {
           : filter === "Completed"
             ? item.completed
             : filter === "Overdue"
-              ? !item.completed && item.dueDate < today
+              ? isAssignmentOverdue(item, today)
               : true;
 
       const matchesCourse =
