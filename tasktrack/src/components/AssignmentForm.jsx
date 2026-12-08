@@ -1,6 +1,7 @@
 /*this component allows users to add new assignments */
 
 import { useState } from "react";
+import { createAssignmentId } from "../modules/ids";
 import {
   hasValidationErrors,
   validateAssignment,
@@ -32,7 +33,7 @@ function AssignmentForm({ onAddAssignment }) {
     }
 
     onAddAssignment({
-      id: crypto.randomUUID(),
+      id: createAssignmentId(),
       title: title.trim(),
       course: course.trim(),
       dueDate,

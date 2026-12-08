@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import AssignmentForm from "./components/AssignmentForm";
 import AssignmentList from "./components/AssignmentList";
 import { getTodayDateString, isAssignmentOverdue } from "./modules/dates";
@@ -11,18 +11,21 @@ function App() {
   const [filter, setFilter] = useState("All");
   const [courseFilter, setCourseFilter] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [storageError, setStorageError] = useState(false);
 
-  useEffect(() => {
-    saveAssignments(assignments);
-  }, [assignments]);
+  function commitAssignments(nextAssignments) {
+    setAssignments(nextAssignments);
+    const saved = saveAssignments(nextAssignments);
+    setStorageError(!saved);
+  }
 
   function addAssignment(newAssignment) {
-    setAssignments((current) => [...current, newAssignment]);
+    commitAssignments([...assignments, newAssignment]);
   }
 
   function toggleAssignment(id) {
-    setAssignments((current) =>
-      current.map((assignment) =>
+    commitAssignments(
+      assignments.map((assignment) =>
         assignment.id === id
           ? { ...assignment, completed: !assignment.completed }
           : assignment
@@ -31,14 +34,14 @@ function App() {
   }
 
   function deleteAssignment(id) {
-    setAssignments((current) =>
-      current.filter((assignment) => assignment.id !== id)
+    commitAssignments(
+      assignments.filter((assignment) => assignment.id !== id)
     );
   }
 
   function updateAssignment(updatedAssignment) {
-    setAssignments((current) =>
-      current.map((assignment) =>
+    commitAssignments(
+      assignments.map((assignment) =>
         assignment.id === updatedAssignment.id
           ? updatedAssignment
           : assignment
@@ -144,6 +147,22 @@ function App() {
           </div>
           <span className="welcome-decoration">✦</span>
         </section>
+
+        {storageError && (
+          <div className="storage-warning" role="alert">
+            <span>
+              Unable to save changes to browser storage. Your updates will stay
+              visible during this session, but may not persist after a refresh.
+            </span>
+            <button
+              type="button"
+              className="storage-warning-dismiss"
+              onClick={() => setStorageError(false)}
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
 
         <section className="stats-grid">
           <div className="stat-card">
