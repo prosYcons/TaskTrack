@@ -12,7 +12,7 @@ function AssignmentList({
   if (assignments.length === 0) {
     return (
       <div className="empty-state">
-        <span className="empty-icon">✦</span>
+        <span className="empty-icon" aria-hidden="true">✦</span>
         <h3>{hasActiveFilters ? "No matching assignments" : "No assignments found"}</h3>
         <p>
           {hasActiveFilters

@@ -65,9 +65,21 @@ function AssignmentCard({ assignment, onToggle, onDelete, onUpdate }) {
     setIsEditing(false);
   }
 
+  function handleFormKeyDown(event) {
+    if (event.key === "Escape") {
+      handleCancel();
+    }
+  }
+
   if (isEditing) {
     return (
-      <form className="assignment-card edit-form" onSubmit={handleSave} noValidate>
+      <form
+        className="assignment-card edit-form"
+        onSubmit={handleSave}
+        onKeyDown={handleFormKeyDown}
+        aria-label={`Edit ${assignment.title}`}
+        noValidate
+      >
         <label>
           Assignment title
           <input
@@ -169,17 +181,29 @@ function AssignmentCard({ assignment, onToggle, onDelete, onUpdate }) {
 
       <div className="assignment-actions">
         <button
+          type="button"
           className="complete-button"
           onClick={() => onToggle(assignment.id)}
+          aria-pressed={assignment.completed}
+          aria-label={
+            assignment.completed
+              ? `Mark ${assignment.title} as pending`
+              : `Mark ${assignment.title} as completed`
+          }
         >
           {assignment.completed ? "Undo" : "Complete"}
         </button>
 
-        <button type="button" onClick={handleStartEditing}>
+        <button
+          type="button"
+          onClick={handleStartEditing}
+          aria-label={`Edit ${assignment.title}`}
+        >
           Edit
         </button>
 
         <button
+          type="button"
           className="delete-button"
           onClick={() => onDelete(assignment.id)}
           aria-label={`Delete ${assignment.title}`}

@@ -101,20 +101,24 @@ function App() {
 
   return (
     <div className="app-container">
+      <a href="#dashboard" className="skip-link">
+        Skip to main content
+      </a>
+
       <aside className="sidebar">
         <div className="brand">
-          <span className="brand-icon">✓</span>
+          <span className="brand-icon" aria-hidden="true">✓</span>
           <span>TaskTrack</span>
         </div>
 
         <p className="sidebar-label">WORKSPACE</p>
 
-        <nav className="sidebar-nav">
+        <nav className="sidebar-nav" aria-label="Primary navigation">
           <a href="#dashboard" className="nav-link active">
-            <span>▦</span> Dashboard
+            <span aria-hidden="true">▦</span> Dashboard
           </a>
           <a href="#assignments" className="nav-link">
-            <span>☷</span> Assignments
+            <span aria-hidden="true">☷</span> Assignments
           </a>
         </nav>
 
@@ -145,7 +149,7 @@ function App() {
             <h2>Make time for what matters.</h2>
             <p>Organize your assignments and stay on top of your coursework.</p>
           </div>
-          <span className="welcome-decoration">✦</span>
+          <span className="welcome-decoration" aria-hidden="true">✦</span>
         </section>
 
         {storageError && (
@@ -164,7 +168,7 @@ function App() {
           </div>
         )}
 
-        <section className="stats-grid">
+        <section className="stats-grid" aria-label="Assignment summary">
           <div className="stat-card">
             <span className="stat-label">Total assignments</span>
             <strong>{assignments.length}</strong>
@@ -240,11 +244,17 @@ function App() {
                   type="button"
                   className="clear-filters-button"
                   onClick={resetFilters}
+                  aria-label="Clear search and filters"
                 >
                   Clear
                 </button>
               )}
             </div>
+
+            <p className="sr-only" role="status" aria-live="polite">
+              Showing {filteredAssignments.length} of {assignments.length}{" "}
+              {assignments.length === 1 ? "assignment" : "assignments"}
+            </p>
 
             <AssignmentList
               assignments={filteredAssignments}
