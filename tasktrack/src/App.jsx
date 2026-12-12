@@ -1,10 +1,14 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AssignmentForm from "./components/AssignmentForm";
 import AssignmentList from "./components/AssignmentList";
 import { getTodayDateString, isAssignmentOverdue } from "./modules/dates";
 import { getAssignments, saveAssignments } from "./modules/storage";
 import "./styles/global.css";
+
+function getSectionFromHash() {
+  return window.location.hash === "#assignments" ? "assignments" : "dashboard";
+}
 
 function App() {
   const [assignments, setAssignments] = useState(getAssignments);
@@ -12,6 +16,16 @@ function App() {
   const [courseFilter, setCourseFilter] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [storageError, setStorageError] = useState(false);
+  const [activeSection, setActiveSection] = useState(getSectionFromHash);
+
+  useEffect(() => {
+    function handleHashChange() {
+      setActiveSection(getSectionFromHash());
+    }
+
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
 
   function commitAssignments(nextAssignments) {
     setAssignments(nextAssignments);
@@ -114,10 +128,20 @@ function App() {
         <p className="sidebar-label">WORKSPACE</p>
 
         <nav className="sidebar-nav" aria-label="Primary navigation">
-          <a href="#dashboard" className="nav-link active">
+          <a
+            href="#dashboard"
+            className={`nav-link ${activeSection === "dashboard" ? "active" : ""}`}
+            aria-current={activeSection === "dashboard" ? "location" : undefined}
+            onClick={() => setActiveSection("dashboard")}
+          >
             <span aria-hidden="true">▦</span> Dashboard
           </a>
-          <a href="#assignments" className="nav-link">
+          <a
+            href="#assignments"
+            className={`nav-link ${activeSection === "assignments" ? "active" : ""}`}
+            aria-current={activeSection === "assignments" ? "location" : undefined}
+            onClick={() => setActiveSection("assignments")}
+          >
             <span aria-hidden="true">☷</span> Assignments
           </a>
         </nav>

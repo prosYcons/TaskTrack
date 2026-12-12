@@ -1,6 +1,14 @@
-/*global styles */
+/* global styles */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
 
 :root {
   font-family: 'DM Sans', sans-serif;
@@ -163,11 +171,17 @@ select:focus-visible {
   max-width: 1600px;
 }
 
+#dashboard,
+#assignments {
+  scroll-margin-top: 24px;
+}
+
 .topbar, .section-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
+  flex-wrap: wrap;
 }
 
 h1, h2, h3, p {
@@ -303,6 +317,8 @@ h1 {
 
 .filter-select {
   font-size: 12px;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .assignment-controls {
@@ -346,6 +362,12 @@ h1 {
   justify-content: space-between;
   gap: 12px;
   align-items: center;
+}
+
+.assignment-info {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
 }
 
 .assignment-title-row {
@@ -396,6 +418,7 @@ h1 {
   display: flex;
   gap: 7px;
   flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
 .assignment-actions button {
@@ -539,6 +562,7 @@ select[aria-invalid="true"] {
 
   .sidebar-nav {
     display: flex;
+    flex-wrap: wrap;
     margin-top: 0;
   }
 
@@ -561,8 +585,18 @@ select[aria-invalid="true"] {
 }
 
 @media (max-width: 450px) {
-  .today-label {
+  .today-label,
+  .welcome-decoration {
     display: none;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .storage-warning {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .assignment-card {
@@ -579,7 +613,9 @@ select[aria-invalid="true"] {
     align-items: stretch;
   }
 
-  .search-input {
+  .search-input,
+  .filter-select,
+  .clear-filters-button {
     flex: none;
     width: 100%;
   }
