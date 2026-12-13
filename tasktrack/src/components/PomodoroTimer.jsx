@@ -116,9 +116,9 @@ function PomodoroTimer() {
           <div className="pomodoro-guide">
             <h3>How it works</h3>
             <ol>
-              <li>Choose a task and focus for 25 minutes.</li>
-              <li>Take a 5-minute short break.</li>
-              <li>Repeat. After four focus sessions, take a 15-minute long break.</li>
+              <li>Choose a task and focus for 25 minutes</li>
+              <li>Take a 5-minute short break</li>
+              <li>Repeat. After four focus sessions, take a 15-minute long break</li>
             </ol>
             <p>The next session is prepared automatically. Press Start when you are ready.</p>
           </div>
