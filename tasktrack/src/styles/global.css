@@ -640,3 +640,155 @@ select[aria-invalid="true"] {
   width: 100%;
   min-width: 0;
 }
+
+/*Pomodoro section*/
+
+.pomodoro-section {
+  margin-top: 35px;
+}
+
+.pomodoro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.9fr);
+  gap: 25px;
+  align-items: start;
+}
+
+.pomodoro-card, .pomodoro-guide {
+  background: white;
+  border: 1px solid #e8ebe4;
+  border-radius: 13px;
+  padding: 21px;
+}
+
+.pomodoro-modes, .pomodoro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+}
+
+.pomodoro-mode {
+  background: white;
+  border: 1px solid #829285;
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: #34443a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pomodoro-mode.active {
+  background: #315642;
+  border-color: #315642;
+  color: white;
+}
+
+.pomodoro-mode:not(.active):not(:disabled):hover {
+  background: #e8f0e5;
+}
+
+.pomodoro-mode:disabled {
+  cursor: default;
+}
+
+.pomodoro-mode:disabled:not(.active) {
+  opacity: 0.65;
+}
+
+.pomodoro-clock {
+  margin: 20px 0;
+  padding: 26px 18px;
+  background: #e6ede2;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.pomodoro-clock-label {
+  margin-bottom: 5px;
+  color: #495a4e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pomodoro-time {
+  font: 800 clamp(44px, 7vw, 72px) 'Manrope', sans-serif;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: #263f34;
+}
+
+.pomodoro-progress {
+  display: block;
+  width: min(100%, 300px);
+  height: 8px;
+  margin: 17px auto;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #d1ddd3;
+  color: #315642;
+  accent-color: #315642;
+}
+
+.pomodoro-progress::-webkit-progress-bar {
+  background: #d1ddd3;
+  border-radius: 8px;
+}
+
+.pomodoro-progress::-webkit-progress-value {
+  background: #315642;
+  border-radius: 8px;
+}
+
+.pomodoro-progress::-moz-progress-bar {
+  background: #315642;
+  border-radius: 8px;
+}
+
+.pomodoro-message, .pomodoro-hint {
+  color: #495a4e;
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.pomodoro-actions button {
+  min-width: 100px;
+}
+
+.pomodoro-hint {
+  margin-top: 13px;
+  text-align: center;
+  font-size: 11px;
+}
+
+.pomodoro-details {
+  display: grid;
+  gap: 15px;
+}
+
+.pomodoro-guide h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.pomodoro-guide ol {
+  padding-left: 19px;
+  margin: 0 0 12px;
+  color: #495a4e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.pomodoro-guide p {
+  color: #57655a;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+@media (max-width: 1050px) {
+  .pomodoro-grid {
+    grid-template-columns: 1fr;
+  }
+}

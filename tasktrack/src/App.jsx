@@ -1,13 +1,16 @@
-
 import { useEffect, useState } from "react";
 import AssignmentForm from "./components/AssignmentForm";
 import AssignmentList from "./components/AssignmentList";
+import PomodoroTimer from "./components/PomodoroTimer";
 import { getTodayDateString, isAssignmentOverdue } from "./modules/dates";
 import { getAssignments, saveAssignments } from "./modules/storage";
 import "./styles/global.css";
 
 function getSectionFromHash() {
-  return window.location.hash === "#assignments" ? "assignments" : "dashboard";
+  const hash = window.location.hash;
+  if (hash === "#assignments") return "assignments";
+  if (hash === "#pomodoro") return "pomodoro";
+  return "dashboard";
 }
 
 function App() {
@@ -143,6 +146,14 @@ function App() {
             onClick={() => setActiveSection("assignments")}
           >
             <span aria-hidden="true">☷</span> Assignments
+          </a>
+          <a
+            href="#pomodoro"
+            className={`nav-link ${activeSection === "pomodoro" ? "active" : ""}`}
+            aria-current={activeSection === "pomodoro" ? "location" : undefined}
+            onClick={() => setActiveSection("pomodoro")}
+          >
+            <span aria-hidden="true">◷</span> Pomodoro
           </a>
         </nav>
 
@@ -293,6 +304,8 @@ function App() {
             <AssignmentForm onAddAssignment={addAssignment} />
           </aside>
         </div>
+
+        <PomodoroTimer />
 
         <footer className="footer">
           TaskTrack · A simpler way to manage your academic workload.
